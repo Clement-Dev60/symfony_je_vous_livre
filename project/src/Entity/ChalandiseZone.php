@@ -20,7 +20,7 @@ class ChalandiseZone
     private ?string $name = null;
 
     #[ORM\Column(length: 255)]
-    private ?string $postalesÂ_codes = null;
+    private ?string $postales_codes = null;
 
     #[ORM\Column(type: Types::DECIMAL, precision: 10, scale: 2)]
     private ?string $rayon = null;
@@ -53,14 +53,14 @@ class ChalandiseZone
         return $this;
     }
 
-    public function getPostalesÂCodes(): ?string
+    public function getPostalesCodes(): ?string
     {
-        return $this->postalesÂ_codes;
+        return $this->postales_codes;
     }
 
-    public function setPostalesÂCodes(string $postalesÂ_codes): static
+    public function setPostalesCodes(string $postales_codes): static
     {
-        $this->postalesÂ_codes = $postalesÂ_codes;
+        $this->postales_codes = $postales_codes;
 
         return $this;
     }

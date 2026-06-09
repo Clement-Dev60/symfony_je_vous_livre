@@ -40,10 +40,6 @@ class Invoices
 
     #[ORM\ManyToOne(inversedBy: 'invoices')]
     #[ORM\JoinColumn(nullable: false)]
-    private ?Users $user_id = null;
-
-    #[ORM\ManyToOne(inversedBy: 'invoices')]
-    #[ORM\JoinColumn(nullable: false)]
     private ?Commands $command = null;
 
     public function getId(): ?int
@@ -143,18 +139,6 @@ class Invoices
     public function setPaid(bool $paid): static
     {
         $this->paid = $paid;
-
-        return $this;
-    }
-
-    public function getUserId(): ?Users
-    {
-        return $this->user_id;
-    }
-
-    public function setUserId(?Users $user_id): static
-    {
-        $this->user_id = $user_id;
 
         return $this;
     }

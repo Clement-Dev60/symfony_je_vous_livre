@@ -41,7 +41,7 @@ class Commands
     private ?string $delivery_mans_part = null;
 
     #[ORM\Column]
-    private ?\DateTimeImmutable $creation_�date = null;
+    private ?\DateTimeImmutable $creation_date = null;
 
     #[ORM\Column]
     private ?\DateTimeImmutable $effective_deivery_date = null;
@@ -52,7 +52,7 @@ class Commands
     /**
      * @var Collection<int, Drives>
      */
-    #[ORM\ManyToMany(targetEntity: Drives::class, inversedBy: 'commands')]
+    #[ORM\OneToMany(targetEntity: Drives::class, inversedBy: 'commands')]
     private Collection $drives;
 
     /**
@@ -168,14 +168,14 @@ class Commands
         return $this;
     }
 
-    public function getCreation�date(): ?\DateTimeImmutable
+    public function getCreationdate(): ?\DateTimeImmutable
     {
-        return $this->creation_�date;
+        return $this->creation_date;
     }
 
-    public function setCreation�date(\DateTimeImmutable $creation_�date): static
+    public function setCreationdate(\DateTimeImmutable $creation_date): static
     {
-        $this->creation_�date = $creation_�date;
+        $this->creation_date = $creation_date;
 
         return $this;
     }

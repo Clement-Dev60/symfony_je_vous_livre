@@ -79,18 +79,11 @@ class Users
     #[ORM\OneToMany(targetEntity: Commands::class, mappedBy: 'user_id')]
     private Collection $commands;
 
-    /**
-     * @var Collection<int, Invoices>
-     */
-    #[ORM\OneToMany(targetEntity: Invoices::class, mappedBy: 'user_id')]
-    private Collection $invoices;
-
     public function __construct()
     {
         $this->chalandiseZones = new ArrayCollection();
         $this->comments = new ArrayCollection();
         $this->commands = new ArrayCollection();
-        $this->invoices = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -362,33 +355,4 @@ class Users
         return $this;
     }
 
-    /**
-     * @return Collection<int, Invoices>
-     */
-    public function getInvoices(): Collection
-    {
-        return $this->invoices;
-    }
-
-    public function addInvoice(Invoices $invoice): static
-    {
-        if (!$this->invoices->contains($invoice)) {
-            $this->invoices->add($invoice);
-            $invoice->setUserId($this);
-        }
-
-        return $this;
-    }
-
-    public function removeInvoice(Invoices $invoice): static
-    {
-        if ($this->invoices->removeElement($invoice)) {
-            // set the owning side to null (unless already changed)
-            if ($invoice->getUserId() === $this) {
-                $invoice->setUserId(null);
-            }
-        }
-
-        return $this;
-    }
 }

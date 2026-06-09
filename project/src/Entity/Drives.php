@@ -36,7 +36,7 @@ class Drives
     /**
      * @var Collection<int, Commands>
      */
-    #[ORM\ManyToMany(targetEntity: Commands::class, mappedBy: 'drives')]
+    #[ORM\OneToMany(targetEntity: Commands::class, mappedBy: 'drives')]
     private Collection $commands;
 
     public function __construct()
