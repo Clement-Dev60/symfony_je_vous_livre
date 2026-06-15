@@ -71,6 +71,7 @@ class Users
      * @var Collection<int, Comments>
      */
     #[ORM\OneToMany(targetEntity: Comments::class, mappedBy: 'user_id')]
+    #[ORM\ManyToOne(targetEntity: Comments::class, mappedBy: 'user_id')]
     private Collection $comments;
 
     /**

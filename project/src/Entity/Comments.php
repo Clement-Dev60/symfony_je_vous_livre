@@ -24,6 +24,7 @@ class Comments
     private ?\DateTimeImmutable $created_at = null;
 
     #[ORM\ManyToOne(inversedBy: 'comments')]
+    #[ORM\OneToMany(inversedBy: 'comments')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Users $user_id = null;
 
